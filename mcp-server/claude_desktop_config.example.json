@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "aone": {
+      "command": "java",
+      "args": ["-jar", "/absolute/path/to/aone/mcp-server/aone-mcp.jar"],
+      "env": {
+        "AONE_API": "http://localhost:8080"
+      }
+    }
+  }
+}

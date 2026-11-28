@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aone – Food, Rides & Travel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>A<span>one</span></h1>
+    <nav id="tabs">
+      <button data-tab="order" class="active">Order</button>
+      <button data-tab="ride">Ride</button>
+      <button data-tab="trips">Intercity</button>
+      <button data-tab="activity">My activity</button>
+    </nav>
+    <div id="account"></div>
+  </header>
+
+  <main>
+    <!-- ORDER -->
+    <section id="tab-order">
+      <div class="bar">
+        <input id="q" placeholder="Search restaurants, groceries, shops…">
+        <select id="type">
+          <option value="">All</option><option value="FOOD">Food</option>
+          <option value="GROCERY">Grocery</option><option value="SHOP">Shop</option>
+        </select>
+      </div>
+      <div class="split">
+        <div id="vendors" class="cards"></div>
+        <aside id="menuPane" class="panel hidden">
+          <h2 id="menuTitle"></h2>
+          <div id="menu"></div>
+          <h3>Your cart</h3>
+          <div id="cart" class="muted">Empty</div>
+          <input id="address" placeholder="Delivery address">
+          <button id="checkout" class="primary">Place order</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RIDE -->
+    <section id="tab-ride" class="hidden">
+      <div class="panel narrow">
+        <h2>Book a ride</h2>
+        <input id="pickup" placeholder="Pickup location">
+        <input id="dropoff" placeholder="Drop location">
+        <input id="km" type="number" min="1" max="100" step="0.5" placeholder="Distance (km)">
+        <select id="vehicle">
+          <option value="BIKE">Bike</option><option value="AUTO">Auto</option><option value="CAR">Car</option>
+        </select>
+        <div id="fare" class="big"></div>
+        <button id="estimate">Get fare</button>
+        <button id="bookRide" class="primary">Book ride</button>
+      </div>
+    </section>
+
+    <!-- INTERCITY -->
+    <section id="tab-trips" class="hidden">
+      <div class="bar">
+        <input id="from" placeholder="From">
+        <input id="to" placeholder="To">
+        <input id="date" type="date">
+        <button id="searchTrips" class="primary">Search</button>
+      </div>
+      <div id="tripList" class="cards"></div>
+    </section>
+
+    <!-- ACTIVITY -->
+    <section id="tab-activity" class="hidden">
+      <h2>Orders</h2><div id="myOrders" class="cards"></div>
+      <h2>Rides</h2><div id="myRides" class="cards"></div>
+      <h2>Intercity bookings</h2><div id="myBookings" class="cards"></div>
+    </section>
+  </main>
+
+  <div id="authModal" class="modal hidden">
+    <div class="panel">
+      <h2 id="authTitle">Log in</h2>
+      <input id="aName" placeholder="Name" class="hidden">
+      <input id="aPhone" placeholder="Phone number">
+      <input id="aPass" type="password" placeholder="Password (6+ characters)">
+      <div id="authErr" class="err"></div>
+      <button id="authGo" class="primary">Continue</button>
+      <button id="authSwitch" class="link">New here? Create an account</button>
+      <button id="authClose" class="link">Cancel</button>
+    </div>
+  </div>
+  <div id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
